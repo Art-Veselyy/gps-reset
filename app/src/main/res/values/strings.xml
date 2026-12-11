@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GPS Reset</string>
+
+    <string name="alias_label">Сброс GPS</string>
+    <string name="widget_label">Сброс GPS</string>
+    <string name="widget_desc">Одно нажатие — стереть данные GNSS и заново найти спутники</string>
+    <string name="widget_title">СБРОС GPS</string>
+    <string name="widget_title_running">ИДЁТ СБРОС…</string>
+    <string name="widget_hint">Нажмите: стереть данные GNSS и перезапустить поиск спутников</string>
+
+    <string name="tile_label">Сброс GPS</string>
+    <string name="tile_idle">нажмите для сброса</string>
+    <string name="tile_running">идёт поиск…</string>
+
+    <string name="channel_name">Сброс GPS</string>
+    <string name="notif_title">Сброс GPS</string>
+    <string name="notif_ok">GPS восстановлен</string>
+    <string name="notif_fail">GPS не восстановился</string>
+    <string name="action_stop">Стоп</string>
+
+    <string name="st_preparing">Останавливаю приёмник…</string>
+    <string name="st_deleted">Данные GNSS стёрты. Загружаю время и орбиты…</string>
+    <string name="st_deep_wait_on">Глубокий сброс: данные стёрты при выключенном приёмнике. Включите геолокацию — сразу начнётся холодный старт</string>
+    <string name="st_deep_location_on">Геолокация включена. Загружаю время и орбиты…</string>
+    <string name="st_searching">Холодный старт: %1$d с · видно спутников %2$d, в решении %3$d</string>
+    <string name="st_refining">Фикс за %1$d с · ±%2$.0f м · в решении %3$d · дочитываю эфемериды…</string>
+
+    <string name="res_fix">Фикс за %1$d с · ±%2$.0f м · %3$d спутн. (сигналов L5/E5: %4$d) · %5$s</string>
+    <string name="res_warm_warning">Похоже, GPS держит другое приложение, и сброс не применился. Сделайте глубокий сброс: выключите геолокацию в шторке → нажмите «Сброс GPS» → включите геолокацию.</string>
+    <string name="res_timeout">Нет фикса за 5 мин (видно спутников: %1$d). Если глушение ещё идёт — выйдите из зоны и повторите.</string>
+    <string name="res_stopped">Остановлено вручную</string>
+    <string name="res_no_location_perm">Нет разрешения на точную геолокацию</string>
+    <string name="res_location_off">Геолокация выключена</string>
+    <string name="res_no_extra_perm">Система запретила команду сброса GNSS</string>
+    <string name="res_gnss_error">Ошибка запуска GNSS: %1$s</string>
+    <string name="res_fgs_denied">Система не дала запустить службу. Откройте приложение и нажмите сброс там</string>
+
+    <string name="toast_started">Сброс GPS запущен</string>
+    <string name="toast_need_perm">Сначала выдайте доступ к точной геолокации</string>
+
+    <string name="perm_ok">Разрешения выданы ✓</string>
+    <string name="perm_need_location">Нужен доступ к ТОЧНОЙ геолокации (режим «При использовании приложения»)</string>
+    <string name="perm_need_notif">Разрешите уведомления, чтобы видеть ход поиска спутников</string>
+    <string name="btn_perm">Выдать разрешения</string>
+    <string name="btn_reset">СБРОСИТЬ GPS</string>
+    <string name="btn_stop">Остановить</string>
+    <string name="btn_widget">Добавить виджет на рабочий стол</string>
+    <string name="btn_tile">Добавить плитку в шторку</string>
+    <string name="btn_loc">Настройки геолокации</string>
+    <string name="status_title">Состояние</string>
+    <string name="history_title">История сбросов</string>
+    <string name="no_history">Сбросов ещё не было</string>
+
+    <string name="help">Что делает сброс:\n• стирает из GNSS-чипа все вспомогательные данные: эфемериды, альманах, последнюю позицию, время, ионосферную модель, данные о здоровье спутников;\n• заново берёт точное время (NTP) и прогноз орбит (PSDS) через интернет;\n• запускает холодный старт и ждёт фикс до 5 минут, потом ещё 30 с держит приёмник, чтобы он дочитал данные со спутников.\n\nГлубокий сброс (самый надёжный):\nвыключите геолокацию в шторке → нажмите «Сброс GPS» → включите геолокацию. Данные стираются при полностью остановленном приёмнике, поиск начинается сразу после включения.\n\nВажно:\n• Обычный сброс применяется при следующем запуске приёмника. Если GPS держит другое приложение (навигатор, трекер), приложение это заметит и предложит глубокий сброс.\n• Во время активного глушения сброс не поможет. Он нужен после выхода из зоны РЭБ, когда GPS «завис», долго не ловит или после спуфинга показывает чужое место.\n• Без интернета холодный старт под открытым небом может занять 10–15 минут.\n• Если после спуфинга сбились время или часовой пояс: Настройки → Система → Дата и время.</string>
+</resources>
