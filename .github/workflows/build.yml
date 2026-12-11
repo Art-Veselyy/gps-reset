@@ -7,6 +7,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -26,3 +28,13 @@ jobs:
         with:
           name: GpsReset-apk
           path: app/build/outputs/apk/release/*.apk
+
+      # Прямая ссылка на APK: /releases/latest/download/GpsReset.apk
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk GpsReset.apk
+          tag="build-${{ github.run_number }}"
+          gh release create "$tag" GpsReset.apk --title "GPS Reset ($tag)" --notes "Автосборка" --latest
